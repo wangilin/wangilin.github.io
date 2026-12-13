@@ -1360,6 +1360,121 @@ main { position: relative; z-index: 1; }
   to { transform: scale(1); opacity: 1; }
 }
 
+/* ============ 精美升级层 ============ */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 5px;
+  width: 100%;
+  z-index: 100000;
+  background: linear-gradient(90deg, var(--orange), var(--yellow), var(--teal), var(--blue));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.hero-title .char {
+  text-shadow: 0 .04em 0 rgba(56, 48, 48, .06), 0 .16em .36em rgba(56, 48, 48, .10);
+  animation: charIn .9s cubic-bezier(.34, 1.56, .64, 1) backwards;
+}
+.hero-title .char:nth-child(3) { animation-delay: .10s; }
+.hero-title .char:nth-child(4) { animation-delay: .20s; }
+.hero-title .char:nth-child(5) { animation-delay: .30s; }
+.hero-title .char:nth-child(6) { animation-delay: .40s; }
+.hero-title .char.accent { text-shadow: 0 .14em .3em rgba(236, 82, 18, .28); }
+@keyframes charIn {
+  from { opacity: 0; transform: translateY(.4em) rotate(-8deg) scale(.7); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 纸张颗粒质感 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  pointer-events: none;
+  opacity: .05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* 卡片：聚光灯 + 渐变描边 */
+.feature-card, .stat, .rating-card, .welcome-box, .course-row {
+  --mx: 50%;
+  --my: 50%;
+}
+.feature-card::after, .stat::after, .rating-card::after, .course-row::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 211, 125, .34), transparent 62%);
+  transition: opacity .35s ease;
+}
+.feature-card:hover::after, .stat:hover::after, .rating-card:hover::after, .course-row:hover::after { opacity: 1; }
+.stat, .rating-card { position: relative; overflow: hidden; }
+.feature-card, .stat, .rating-card, .course-row, .welcome-box {
+  box-shadow: 0 1px 2px rgba(56, 48, 48, .05), 0 12px 24px -8px rgba(56, 48, 48, .10), 0 32px 60px -24px rgba(56, 48, 48, .12);
+}
+.feature-card:hover, .course-row:hover {
+  box-shadow: 0 2px 4px rgba(56, 48, 48, .06), 0 24px 44px -10px rgba(56, 48, 48, .16), 0 50px 90px -30px var(--c, rgba(56, 48, 48, .3));
+}
+
+/* 关键词跑马灯 */
+.marquee {
+  position: relative;
+  z-index: 1;
+  margin: 110px 0 0;
+  padding: 22px 0;
+  background: var(--black-dark);
+  color: var(--beige);
+  transform: rotate(-1.4deg);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(35, 29, 29, .22);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeMove 32s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.marquee-track span i { color: var(--orange); font-size: .7em; animation: spin 7s linear infinite; }
+.marquee-track span b:nth-of-type(even) { color: var(--yellow); }
+@keyframes marqueeMove { to { transform: translateX(-50%); } }
+
+/* 焦点可达性 */
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 12px; }
+.btn:focus-visible, .tab:focus-visible, .lang-toggle:focus-visible { outline-offset: 4px; border-radius: 999px; }
+
+/* 分组错峰浮现 */
+.feature-grid [data-reveal]:nth-child(2), .stats-row [data-reveal]:nth-child(2), .ratings [data-reveal]:nth-child(2) { transition-delay: .1s; }
+.feature-grid [data-reveal]:nth-child(3), .stats-row [data-reveal]:nth-child(3), .ratings [data-reveal]:nth-child(3) { transition-delay: .2s; }
+.feature-grid [data-reveal]:nth-child(4) { transition-delay: .3s; }
+
+/* 游戏卡牌与结果：更精致 */
+.card-btn { background-image: linear-gradient(160deg, rgba(255,255,255,.28), rgba(255,255,255,0) 55%); }
+.mini-card { background-image: linear-gradient(160deg, rgba(255,255,255,.28), rgba(255,255,255,0) 55%); }
+.arena { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .8), 0 10px 26px rgba(56, 48, 48, .08); }
+.result-emoji { filter: drop-shadow(0 10px 18px rgba(236, 82, 18, .35)); }
+.result-text { background: linear-gradient(90deg, var(--orange), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .hero-title .char, .flower, .hero-chip { animation: none !important; }
+}
+
 /* ============ 响应式 ============ */
 @media (max-width: 1024px) {
   .hero-chip { right: -2%; }
@@ -1400,6 +1515,8 @@ main { position: relative; z-index: 1; }
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 <!-- 预加载器 -->
 <div class="preloader" id="preloader">
   <div class="preloader-logo">🎮 巨石游戏 <span class="dot"></span></div>
@@ -1708,6 +1825,14 @@ main { position: relative; z-index: 1; }
   </div>
 </main>
 
+<!-- 关键词跑马灯 -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span><b>创意</b><i class="fas fa-asterisk"></i><b>热爱</b><i class="fas fa-asterisk"></i><b>玩家至上</b><i class="fas fa-asterisk"></i><b>共同成长</b><i class="fas fa-asterisk"></i><b>Giant Stone Games</b><i class="fas fa-asterisk"></i><b>Play</b><i class="fas fa-asterisk"></i></span>
+    <span><b>创意</b><i class="fas fa-asterisk"></i><b>热爱</b><i class="fas fa-asterisk"></i><b>玩家至上</b><i class="fas fa-asterisk"></i><b>共同成长</b><i class="fas fa-asterisk"></i><b>Giant Stone Games</b><i class="fas fa-asterisk"></i><b>Play</b><i class="fas fa-asterisk"></i></span>
+  </div>
+</div>
+
 <!-- CTA 横幅：会眨眼的眼睛 -->
 <section class="cta-band" data-reveal>
   <div class="cta-inner">
@@ -1992,6 +2117,76 @@ main { position: relative; z-index: 1; }
     document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
   } else {
     document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-in'));
+  }
+
+  /* ============ 滚动进度条 ============ */
+  const progressBar = document.getElementById('scrollProgress');
+  function updateProgress() {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.transform = 'scaleX(' + (h > 0 ? Math.min(window.scrollY / h, 1) : 0) + ')';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  /* ============ 卡片聚光灯跟随鼠标 ============ */
+  document.querySelectorAll('.feature-card, .stat, .rating-card, .course-row').forEach(card => {
+    card.addEventListener('mousemove', function(e) {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* ============ 数字滚动计数 ============ */
+  function animateNumber(el) {
+    const m = el.textContent.match(/^(\d+(?:\.\d+)?)(.*)$/);
+    if (!m) return;
+    const target = parseFloat(m[1]);
+    const suffix = m[2];
+    const decimals = (m[1].split('.')[1] || '').length;
+    const start = performance.now();
+    const dur = 1400;
+    (function step(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    })(start);
+  }
+  const countEls = document.querySelectorAll('.stat b, .rating-score');
+  countEls.forEach(el => {
+    if (el.classList.contains('rating-score')) {
+      const span = el.querySelector('span');
+      const num = el.firstChild;
+      if (num && num.nodeType === 3) {
+        el.dataset.target = num.textContent.trim();
+      }
+    }
+  });
+  if ('IntersectionObserver' in window) {
+    const cio = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.classList.contains('rating-score')) {
+          const num = el.firstChild;
+          if (num && num.nodeType === 3) {
+            const target = parseFloat(el.dataset.target);
+            const t0 = performance.now();
+            (function step(now) {
+              const p = Math.min((now - t0) / 1400, 1);
+              num.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(1);
+              if (p < 1) requestAnimationFrame(step);
+            })(t0);
+          }
+        } else {
+          animateNumber(el);
+        }
+        cio.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+    countEls.forEach(el => cio.observe(el));
   }
 
   /* ============ Bush Game（对战增强版） ============ */
